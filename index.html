@@ -1,47 +1,202 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GOYO — Próximamente</title>
-  <meta name="robots" content="noindex,nofollow" />
-  <meta name="description" content="GOYO — Próximamente." />
-  <meta property="og:title" content="GOYO — Próximamente" />
-  <meta property="og:description" content="Algo nuevo se está construyendo en El Salvador." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="/og-image.png" />
-  <link rel="icon" href="/favicon.ico" />
-  <style>
-    :root { --brand-blue:#003366; --text:#0f172a; --muted:#64748b; --bg1:#ffffff; --bg2:#f5f7fa; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      font-family: Helvetica, Arial, system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans', Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-      color: var(--text);
-      background: radial-gradient(1200px 800px at 70% 20%, var(--bg2), var(--bg1)),
-                  linear-gradient(135deg, rgba(0,51,102,0.06), white);
-    }
-    .wrap { min-height: 100%; display: grid; place-items: center; padding: 48px 16px; }
-    .card { text-align: center; padding: 48px 36px; border-radius: 24px; background: rgba(255,255,255,0.8);
-            box-shadow: 0 8px 40px rgba(0,0,0,0.06); backdrop-filter: blur(6px); }
-    .logo { font-size: clamp(44px, 7vw, 72px); letter-spacing: .02em; margin: 0 0 6px; color: var(--text); font-weight: 700; }
-    .tag { margin: 0 0 18px; color: var(--muted); letter-spacing: .22em; text-transform: uppercase; font-size: 12px; font-weight: 600; }
-    .subtitle { margin: 10px 0 0; color: #1f2937; font-size: clamp(16px, 2.3vw, 18px); line-height: 1.6; }
-    .footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px; text-align: center;
-              color: #94a3b8; font-size: 12px; background: linear-gradient(to top, rgba(255,255,255,0.85), transparent); }
-    @media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 3s ease-in-out infinite; }
-      @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.85} } }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <section class="card pulse" aria-label="Teaser Goyo">
-      <h1 class="logo" aria-label="GOYO">GOYO</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GOYO — Próximamente</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="GOYO — Próximamente." />
+
+    <!-- Open Graph (stealth-friendly) -->
+    <meta property="og:title" content="GOYO — Próximamente" />
+    <meta
+      property="og:description"
+      content="Algo nuevo se está construyendo en El Salvador."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      /* ====== Dark Premium Look ====== */
+      :root {
+        --bg: #0b1020; /* deep navy */
+        --bg-2: #0f162e; /* slightly lighter */
+        --brand: #7aa9ff; /* accent blue */
+        --brand-2: #8ff0ff; /* aqua accent */
+        --card: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #e6edf7; /* off-white */
+        --muted: #9aa6c0; /* muted slate */
+      }
+
+      /* page baseline */
+      html,
+      body {
+        height: 100%;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh; /* ensure full viewport */
+        display: flex; /* perfect vertical centering */
+        align-items: center;
+        justify-content: center;
+        font-family: Helvetica, Arial, system-ui, -apple-system, Segoe UI,
+          Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+          1200px 800px at 70% 20%,
+          var(--bg-2),
+          var(--bg)
+        );
+        overflow-x: hidden;
+      }
+
+      /* subtle animated vignette + gradient orbs */
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        pointer-events: none;
+        inset: -20vh -20vw;
+        background: radial-gradient(
+            40vmax 40vmax at 20% 20%,
+            color-mix(in oklab, var(--brand) 40%, transparent),
+            transparent 60%
+          ),
+          radial-gradient(
+            40vmax 40vmax at 80% 70%,
+            color-mix(in oklab, var(--brand-2) 28%, transparent),
+            transparent 60%
+          );
+        filter: blur(24px) saturate(120%);
+        opacity: 0.65;
+        z-index: 0;
+        animation: float 24s ease-in-out infinite alternate;
+      }
+      body::after {
+        animation-duration: 32s;
+        animation-direction: alternate-reverse;
+        opacity: 0.45;
+      }
+      @keyframes float {
+        from {
+          transform: translate3d(-1.5%, 0, 0) scale(1.02);
+        }
+        to {
+          transform: translate3d(1.5%, 1%, 0) scale(1.03);
+        }
+      }
+
+      /* centered card */
+      .card {
+        position: relative;
+        z-index: 1;
+        width: min(92vw, 720px);
+        padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 48px);
+        text-align: center;
+        background: linear-gradient(
+            to bottom right,
+            color-mix(in oklab, white 6%, transparent),
+            transparent
+          ),
+          var(--card);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35),
+          0 2px 0 1px rgba(255, 255, 255, 0.03) inset;
+        backdrop-filter: blur(10px) saturate(120%);
+      }
+
+      /* decorative border glow */
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 28px;
+        z-index: -1;
+        background: linear-gradient(
+          135deg,
+          rgba(122, 169, 255, 0.4),
+          rgba(143, 240, 255, 0.25),
+          rgba(122, 169, 255, 0.35)
+        );
+        filter: blur(18px);
+        opacity: 0.35;
+      }
+
+      .logo {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        margin: 0 0 8px;
+      }
+      .logo span {
+        display: inline-block;
+        font-size: clamp(42px, 7vw, 80px);
+        line-height: 1;
+      }
+
+      .tag {
+        margin: 0 0 16px;
+        color: var(--muted);
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        margin: 12px 0 0;
+        color: color-mix(in oklab, var(--text) 86%, #b9c4dd);
+        font-size: clamp(16px, 2.2vw, 20px);
+        line-height: 1.7;
+      }
+
+      .footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 10px 16px;
+        text-align: center;
+        color: #7e8aa8;
+        font-size: 12px;
+        z-index: 1;
+        background: linear-gradient(to top, rgba(11, 16, 32, 0.9), transparent);
+      }
+
+      /* gentle enter animation */
+      @media (prefers-reduced-motion: no-preference) {
+        .fade-in {
+          animation: up 700ms ease-out both;
+        }
+        @keyframes up {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card fade-in" aria-label="Teaser Goyo">
+      <h1 class="logo" aria-label="GOYO"><span>GOYO</span></h1>
       <p class="tag">PRÓXIMAMENTE</p>
       <p class="subtitle">Algo nuevo se está construyendo en El Salvador.</p>
-    </section>
-  </main>
-  <div class="footer">© <span id="y"></span> Goyo. Todos los derechos reservados.</div>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
-</body>
+    </main>
+    <div class="footer">
+      © <span id="y"></span> Goyo. Todos los derechos reservados.
+    </div>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
 </html>
