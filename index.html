@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GOYO — Próximamente</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="GOYO — Próximamente." />
+  <meta property="og:title" content="GOYO — Próximamente" />
+  <meta property="og:description" content="Algo nuevo se está construyendo en El Salvador." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root { --brand-blue:#003366; --text:#0f172a; --muted:#64748b; --bg1:#ffffff; --bg2:#f5f7fa; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Helvetica, Arial, system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans', Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 70% 20%, var(--bg2), var(--bg1)),
+                  linear-gradient(135deg, rgba(0,51,102,0.06), white);
+    }
+    .wrap { min-height: 100%; display: grid; place-items: center; padding: 48px 16px; }
+    .card { text-align: center; padding: 48px 36px; border-radius: 24px; background: rgba(255,255,255,0.8);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.06); backdrop-filter: blur(6px); }
+    .logo { font-size: clamp(44px, 7vw, 72px); letter-spacing: .02em; margin: 0 0 6px; color: var(--text); font-weight: 700; }
+    .tag { margin: 0 0 18px; color: var(--muted); letter-spacing: .22em; text-transform: uppercase; font-size: 12px; font-weight: 600; }
+    .subtitle { margin: 10px 0 0; color: #1f2937; font-size: clamp(16px, 2.3vw, 18px); line-height: 1.6; }
+    .footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px; text-align: center;
+              color: #94a3b8; font-size: 12px; background: linear-gradient(to top, rgba(255,255,255,0.85), transparent); }
+    @media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 3s ease-in-out infinite; }
+      @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.85} } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card pulse" aria-label="Teaser Goyo">
+      <h1 class="logo" aria-label="GOYO">GOYO</h1>
+      <p class="tag">PRÓXIMAMENTE</p>
+      <p class="subtitle">Algo nuevo se está construyendo en El Salvador.</p>
+    </section>
+  </main>
+  <div class="footer">© <span id="y"></span> Goyo. Todos los derechos reservados.</div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
